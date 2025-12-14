@@ -95,8 +95,8 @@ export default function App() {
     return(
         <TouchableOpacity 
           onPress={() => toggleCategory(item.category)}
-          style={[styles.categoryContainer, {backgroundColor: isSelected ? 'blue' : 'f0f0f0' }]}
-        >
+          style={[styles.categoryContainer, {backgroundColor: isSelected ? 'blue' : '#f0f0f0' }]}
+          >
           <Text style={[styles.textCategory, {color: isSelected ? 'white' : 'black'}]}>{item.category}</Text>
         </TouchableOpacity>
     )
@@ -110,7 +110,7 @@ export default function App() {
         placeholder='Search Food'
         value={searchText}
         onChangeText={(text) => handleSearch(text)}
-      />
+        />
       <View style={{ height: 40, marginVertical: 20 }}>
         <FlatList 
           data={dataCategory} 
@@ -119,6 +119,7 @@ export default function App() {
           horizontal={true} 
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 10 }}
+          extraData={selectedCategories}
         />
       </View>
       {isLoading ? (
@@ -156,7 +157,7 @@ const styles = StyleSheet.create({
     paddingTop: 50
   },
   categoryContainer: {
-    backgroundColor: '#f0f0f0',
+    // backgroundColor: '#f0f0f0',
     padding: 10,
     borderRadius: 20,
     marginRight: 10,
